@@ -89,5 +89,53 @@ int main()
     Info << "\nTranspose of A:" << endl;
     printMatrix(MatrixOperations::transpose(A));
 
+    Info << "\n--- Advanced Matrix Operations ---" << endl;
+
+    scalarRectangularMatrix D(3, 2, 0.0);
+
+    D[0][0] = 7;
+    D[0][1] = 8;
+
+    D[1][0] = 9;
+    D[1][1] = 10;
+
+    D[2][0] = 11;
+    D[2][1] = 12;
+
+    Info << "\nMatrix D:" << endl;
+    printMatrix(D);
+
+    Info << "\nA * D:" << endl;
+    printMatrix(MatrixOperations::multiply(A, D));
+
+    scalarRectangularMatrix S(3, 3, 0.0);
+
+    S[0][0] = 1;
+    S[0][1] = 2;
+    S[0][2] = 3;
+
+    S[1][0] = 2;
+    S[1][1] = 4;
+    S[1][2] = 5;
+
+    S[2][0] = 3;
+    S[2][1] = 5;
+    S[2][2] = 6;
+
+    Info << "\nMatrix S:" << endl;
+    printMatrix(S);
+
+    Info << "\nTrace of S: "
+         << MatrixOperations::trace(S)
+         << endl;
+
+    Info << "Is S symmetric? "
+         << (MatrixOperations::isSymmetric(S) ? "Yes" : "No")
+         << endl;
+
+    Info << "Is A symmetric? "
+         << (MatrixOperations::isSymmetric(A) ? "Yes" : "No")
+         << endl;
+
     return 0;
 }
