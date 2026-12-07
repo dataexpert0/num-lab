@@ -1,0 +1,4 @@
+main.C
+VectorOperations.C
+
+EXE = $(FOAM_USER_APPBIN)/numericalLab

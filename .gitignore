@@ -1,0 +1,7 @@
+Make/linux*/
+lnInclude/
+*.o
+*.dep
+*.so
+*.a
+.vscode/
