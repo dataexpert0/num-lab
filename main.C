@@ -13,30 +13,30 @@ int main()
 
     Info << "--- NumLab ---" << endl;
 
-    Info << "Vetor u: " << u << endl;
-    Info << "Vetor v: " << v << endl;
-    Info << "Vetor w: " << w << endl;
+    Info << "Vector u: " << u << endl;
+    Info << "Vector v: " << v << endl;
+    Info << "Vector w: " << w << endl;
 
-    Info << "\nProduto escalar: "
+    Info << "\nScalar product: "
          << VectorOperations::dotProduct(u, v)
          << endl;
 
-    Info << "Produto vetorial: "
+    Info << "Vector product: "
          << VectorOperations::crossProduct(u, v)
          << endl;
 
-    Info << "Norma de u: "
+    Info << "The (u) norm: "
          << VectorOperations::norm(u)
          << endl;
 
-    Info << "\nu e v sao ortogonais? "
+    Info << "\nDoes u and v are orthogonal? "
          << (VectorOperations::isOrthogonal(u, v)
-             ? "Sim" : "Nao")
+             ? "Yes" : "No")
          << endl;
 
-    Info << "u e w sao ortogonais? "
+    Info << "Does u and w are orthogonal? "
          << (VectorOperations::isOrthogonal(u, w)
-             ? "Sim" : "Nao")
+             ? "Yes" : "No")
          << endl;
 
     return 0;
