@@ -1,9 +1,24 @@
 
 #include "VectorOperations.H"
 #include "IOstreams.H"
+#include "MatrixOperations.H"
 
 using namespace Foam;
 using namespace NumericalLab;
+
+void printMatrix(
+    const Foam::scalarRectangularMatrix &A)
+{
+    for (Foam::label i = 0; i < A.m(); i++)
+    {
+        for (Foam::label j = 0; j < A.n(); j++)
+        {
+            Foam::Info << A[i][j] << " ";
+        }
+
+        Foam::Info << Foam::endl;
+    }
+}
 
 int main()
 {
@@ -25,19 +40,54 @@ int main()
          << VectorOperations::crossProduct(u, v)
          << endl;
 
-    Info << "The (u) norm: "
+    Info << "Euclidean norm of u: "
          << VectorOperations::norm(u)
          << endl;
 
-    Info << "\nDoes u and v are orthogonal? "
+    Info << "\nAre u and v orthogonal? "
          << (VectorOperations::isOrthogonal(u, v)
-             ? "Yes" : "No")
+                 ? "Yes"
+                 : "No")
          << endl;
 
-    Info << "Does u and w are orthogonal? "
+    Info << "Are u and w orthogonal? "
          << (VectorOperations::isOrthogonal(u, w)
-             ? "Yes" : "No")
+                 ? "Yes"
+                 : "No")
          << endl;
+
+    Info << "\n--- Matrix Operations ---" << endl;
+
+    scalarRectangularMatrix A(2, 3, 0.0);
+    scalarRectangularMatrix B(2, 3, 0.0);
+
+    scalar value = 1.0;
+
+    for (label i = 0; i < A.m(); i++)
+    {
+        for (label j = 0; j < A.n(); j++)
+        {
+            A[i][j] = value;
+            B[i][j] = 7.0 - value;
+
+            value++;
+        }
+    }
+
+    Info << "\nMatrix A:" << endl;
+    printMatrix(A);
+
+    Info << "\nMatrix B:" << endl;
+    printMatrix(B);
+
+    Info << "\nA + B:" << endl;
+    printMatrix(MatrixOperations::add(A, B));
+
+    Info << "\nA - B:" << endl;
+    printMatrix(MatrixOperations::subtract(A, B));
+
+    Info << "\nTranspose of A:" << endl;
+    printMatrix(MatrixOperations::transpose(A));
 
     return 0;
 }
